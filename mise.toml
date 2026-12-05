@@ -1,0 +1,56 @@
+[tools]
+node = "26"
+
+[env]
+REGISTRY = "docker.io"
+IMAGE_NAME = "sivaprasadreddy/angular-url-shortener"
+DOCKER_IMAGE_NAME = "{{env.REGISTRY}}/{{env.IMAGE_NAME}}"
+
+[tasks.install]
+description = "Install dependencies"
+run = "npm install"
+
+[tasks.ci]
+description = "Install dependencies in CI"
+run = "npm ci"
+
+[tasks.start]
+description = "Start the dev server"
+depends = ["install"]
+run = "npm start"
+
+[tasks.build]
+description = "Build the application"
+depends = ["install"]
+run = "npm run build"
+
+[tasks.test]
+description = "Run tests"
+depends = ["install"]
+run = "npm test -- --watch=false"
+
+[tasks.format]
+description = "Format code with Prettier"
+run = "npm run format"
+
+[tasks.format_check]
+description = "Check code formatting with Prettier"
+depends = ["ci"]
+run = "npx prettier --check ."
+
+[tasks.build_image]
+description = "Build Docker Image"
+run = '''
+VERSION=$(node -p "require('./package.json').version")
+docker build -t $DOCKER_IMAGE_NAME:$VERSION .
+'''
+
+[tasks.push_image]
+description = "Push Docker Image to Registry"
+depends = ["build_image"]
+run = '''
+VERSION=$(node -p "require('./package.json').version")
+docker tag $DOCKER_IMAGE_NAME:$VERSION $DOCKER_IMAGE_NAME:latest
+docker push $DOCKER_IMAGE_NAME:$VERSION
+docker push $DOCKER_IMAGE_NAME:latest
+'''
