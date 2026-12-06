@@ -1,23 +1,26 @@
-<div class="container">
-  <h1 class="h2 mt-5">My Shortened URLs</h1>
-  @let result = shortUrlsPage();
-  @if (result.data.length === 0) {
-    <div class="alert alert-info">
-      No URLs have been created yet.
-    </div>
-  } @else {
-    <div class="table-responsive">
-      <div class="mb-3">
-        <button type="button" class="btn btn-danger" [disabled]="!hasSelectedUrls()"
-          (click)="deleteSelectedUrls()">
-          Delete Selected
-        </button>
-      </div>
-      <table class="table table-striped table-hover">
+@let result = shortUrlsPage();
+<header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div>
+    <h1 class="page-title">My links</h1>
+    <p class="mt-1 text-sm text-zinc-600">Manage the short URLs you've created.</p>
+  </div>
+  @if (result.data.length > 0) {
+    <button type="button" class="btn-danger" [disabled]="!hasSelectedUrls()"
+      (click)="deleteSelectedUrls()">
+      <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete selected
+    </button>
+  }
+</header>
+@if (result.data.length === 0) {
+  <p class="empty-state mt-8">You haven't created any URLs yet.</p>
+} @else {
+  <div class="card mt-8 overflow-hidden p-0 sm:p-0">
+    <div class="overflow-x-auto">
+      <table class="data-table">
         <thead>
           <tr>
-            <th scope="col">
-              <input type="checkbox" aria-label="Select all URLs"
+            <th scope="col" class="w-10">
+              <input type="checkbox" class="checkbox" aria-label="Select all URLs"
                 [checked]="allSelected()" (change)="toggleSelectAll()">
             </th>
             <th scope="col">Short URL</th>
@@ -26,27 +29,28 @@
             <th scope="col">Expires</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody class="divide-y divide-zinc-100">
           @for (shortUrl of result.data; track shortUrl.id) {
             @let shortUrlString = getShortUrlString(shortUrl.shortKey);
-            <tr>
+            <tr [class.bg-brand-50]="isSelected(shortUrl.id)">
               <td>
-                <input type="checkbox" [attr.aria-label]="'Select ' + shortUrlString"
+                <input type="checkbox" class="checkbox" [attr.aria-label]="'Select ' + shortUrlString"
                   [checked]="isSelected(shortUrl.id)" (change)="toggleSelection(shortUrl.id)">
               </td>
-              <td>
-                <a [href]="shortUrlString" target="_blank" rel="noopener">{{ shortUrlString }}</a>
+              <td class="whitespace-nowrap">
+                <a [href]="shortUrlString" target="_blank" rel="noopener" class="link">{{ shortUrlString }}</a>
               </td>
-              <td>
-                <a [href]="shortUrl.originalUrl" target="_blank" rel="noopener noreferrer">{{ shortUrl.originalUrl }}</a>
+              <td class="max-w-xs truncate">
+                <a [href]="shortUrl.originalUrl" target="_blank" rel="noopener noreferrer"
+                  class="text-zinc-600 hover:text-zinc-900" [title]="shortUrl.originalUrl">{{ shortUrl.originalUrl }}</a>
               </td>
-              <td>{{ shortUrl.createdAt | date }}</td>
-              <td>{{ (shortUrl.expiresAt | date) ?? 'Never' }}</td>
+              <td class="whitespace-nowrap">{{ shortUrl.createdAt | date }}</td>
+              <td class="whitespace-nowrap">{{ (shortUrl.expiresAt | date) ?? 'Never' }}</td>
             </tr>
           }
         </tbody>
       </table>
-      <app-pagination [shortUrlPagedResult]="result" paginationUrl="/my-urls" />
     </div>
-  }
-</div>
+    <app-pagination [shortUrlPagedResult]="result" paginationUrl="/my-urls" />
+  </div>
+}

@@ -1,78 +1,92 @@
-<div class="container">
-  <div class="card mt-4">
-    <div class="card-header">
-      <h1 class="h5 card-title mb-0">Create a Short URL</h1>
-    </div>
-    <div class="card-body">
-      <form [formGroup]="createShortUrlForm" (ngSubmit)="createShortUrl()">
-        <div class="mb-3">
-          <label for="originalUrl" class="form-label">Original URL</label>
-          <input type="text" class="form-control"
-            id="originalUrl" name="originalUrl"
-            formControlName="originalUrl"
-            placeholder="https://example.com/my-long-url">
-        </div>
+<section class="mx-auto max-w-3xl text-center">
+  <span class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3 py-1 text-xs font-medium text-brand-700 shadow-xs">
+    <i class="fa-solid fa-bolt" aria-hidden="true"></i> Fast, simple link shortening
+  </span>
+  <h1 class="mt-5 text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl">
+    Make every link
+    <span class="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">short &amp; sweet</span>
+  </h1>
+  <p class="mt-4 text-base text-zinc-600 sm:text-lg">
+    Paste a long URL and get a tidy short link you can share anywhere.
+  </p>
+</section>
 
-        @if (isLoggedIn()) {
-          <div class="mb-3">
-            <label for="expirationInDays" class="form-label">Expiration (days)</label>
-            <input type="number" class="form-control"
-              id="expirationInDays" name="expirationInDays"
-              formControlName="expirationInDays"
-              aria-describedby="expirationHelp"
-              min="1" max="365">
-            <div id="expirationHelp" class="form-text">Leave empty to never expire</div>
-          </div>
-          <div class="mb-3 form-check">
-            <input type="checkbox" class="form-check-input"
-              id="isPrivate" name="isPrivate"
-              formControlName="isPrivate">
-            <label class="form-check-label" for="isPrivate">Private (only you can access)</label>
-          </div>
-        }
-
-        <button type="submit" class="btn btn-primary"
-          [disabled]="createShortUrlForm.invalid">Shorten URL</button>
-      </form>
+<form [formGroup]="createShortUrlForm" (ngSubmit)="createShortUrl()"
+  class="card mx-auto mt-10 max-w-3xl" aria-labelledby="create-heading">
+  <h2 id="create-heading" class="sr-only">Create a short URL</h2>
+  <label for="originalUrl" class="label">Long URL</label>
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <div class="relative flex-1">
+      <i class="fa-solid fa-globe pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-zinc-400"
+        aria-hidden="true"></i>
+      <input type="url" class="input pl-10" id="originalUrl" name="originalUrl"
+        formControlName="originalUrl" placeholder="https://example.com/a/very/long/url">
     </div>
+    <button type="submit" class="btn-primary sm:px-6" [disabled]="createShortUrlForm.invalid">
+      <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Shorten
+    </button>
   </div>
 
-  <h2 class="mt-5">Public Shortened URLs</h2>
+  @if (isLoggedIn()) {
+    <div class="mt-5 grid gap-5 border-t border-zinc-100 pt-5 sm:grid-cols-2">
+      <div>
+        <label for="expirationInDays" class="label">Expires after (days)</label>
+        <input type="number" class="input" id="expirationInDays" name="expirationInDays"
+          formControlName="expirationInDays" aria-describedby="expirationHelp" min="1" max="365"
+          placeholder="Never">
+        <p id="expirationHelp" class="hint">Leave empty to keep the link forever.</p>
+      </div>
+      <div class="flex items-start gap-3 sm:pt-8">
+        <input type="checkbox" class="checkbox mt-0.5" id="isPrivate" name="isPrivate"
+          formControlName="isPrivate" aria-describedby="privateHelp">
+        <div>
+          <label for="isPrivate" class="text-sm font-medium text-zinc-800">Private link</label>
+          <p id="privateHelp" class="hint mt-0.5">Only you can open it.</p>
+        </div>
+      </div>
+    </div>
+  }
+</form>
+
+<section class="mt-16" aria-labelledby="public-heading">
+  <h2 id="public-heading" class="page-title text-xl sm:text-2xl">Recently shortened</h2>
+  <p class="mt-1 text-sm text-zinc-600">Public links created by the community.</p>
   @let result = shortUrlsPage();
   @if (result.data.length === 0) {
-    <div class="alert alert-info">
-      No public URLs have been created yet.
-    </div>
+    <p class="empty-state mt-6">No public URLs have been created yet.</p>
   } @else {
-    <div class="table-responsive">
-      <table class="table table-striped table-hover">
-        <thead>
-          <tr>
-            <th scope="col">Short URL</th>
-            <th scope="col">Original URL</th>
-            <th scope="col">Created By</th>
-            <th scope="col">Created</th>
-            <th scope="col">Expires</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (shortUrl of result.data; track shortUrl.id) {
-            @let shortUrlString = getShortUrlString(shortUrl.shortKey);
+    <div class="card mt-6 overflow-hidden p-0 sm:p-0">
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
             <tr>
-              <td>
-                <a [href]="shortUrlString" target="_blank" rel="noopener">{{ shortUrlString }}</a>
-              </td>
-              <td>
-                <a [href]="shortUrl.originalUrl" target="_blank" rel="noopener noreferrer">{{ shortUrl.originalUrl }}</a>
-              </td>
-              <td>{{ shortUrl.createdBy?.name ?? 'Guest' }}</td>
-              <td>{{ shortUrl.createdAt | date }}</td>
-              <td>{{ (shortUrl.expiresAt | date) ?? 'Never' }}</td>
+              <th scope="col">Short URL</th>
+              <th scope="col">Original URL</th>
+              <th scope="col">Created by</th>
+              <th scope="col">Created</th>
+              <th scope="col">Expires</th>
             </tr>
-          }
-        </tbody>
-      </table>
+          </thead>
+          <tbody class="divide-y divide-zinc-100">
+            @for (shortUrl of result.data; track shortUrl.id) {
+              @let shortUrlString = getShortUrlString(shortUrl.shortKey);
+              <tr>
+                <td class="whitespace-nowrap">
+                  <a [href]="shortUrlString" target="_blank" rel="noopener" class="link">{{ shortUrlString }}</a>
+                </td>
+                <td class="max-w-xs truncate">
+                  <a [href]="shortUrl.originalUrl" target="_blank" rel="noopener noreferrer"
+                    class="text-zinc-600 hover:text-zinc-900" [title]="shortUrl.originalUrl">{{ shortUrl.originalUrl }}</a>
+                </td>
+                <td>{{ shortUrl.createdBy?.name ?? 'Guest' }}</td>
+                <td class="whitespace-nowrap">{{ shortUrl.createdAt | date }}</td>
+                <td class="whitespace-nowrap">{{ (shortUrl.expiresAt | date) ?? 'Never' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
       <app-pagination [shortUrlPagedResult]="result" />
     </div>
   }
-</div>
+</section>

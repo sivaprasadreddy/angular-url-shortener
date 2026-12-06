@@ -1,11 +1,7 @@
 <app-navbar />
-<main id="wrapper" class="container">
-  <div class="fixed-grid has-12-cols">
-    <div class="grid">
-      <div class="cell is-col-span-12">
-        <router-outlet />
-      </div>
-
-    </div>
-  </div>
+<main id="main" class="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+  <router-outlet />
 </main>
+<footer class="mx-auto max-w-6xl px-4 pb-10 text-center text-xs text-zinc-600 sm:px-6 lg:px-8">
+  Built with Angular &amp; Tailwind CSS
+</footer>
