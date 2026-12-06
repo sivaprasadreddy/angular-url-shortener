@@ -9,10 +9,21 @@ const PUBLIC_APIS = ['login', 'register'];
 export function authInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) {
   const authService = inject(AuthService);
   const router = inject(Router);
+  const wasLoggedIn = authService.isLoggedIn();
   const token = authService.getAuthToken();
   const isPublicApi = PUBLIC_APIS.some((api) => req.url.includes(api));
 
-  if (!token || isPublicApi) {
+  if (isPublicApi) {
+    return next(req);
+  }
+
+  if (!token) {
+    // Token missing or expired (expired tokens are cleared by AuthService).
+    // Sending a stale token makes the backend reply 401 without CORS headers,
+    // which the browser surfaces as a CORS error, so redirect to login instead.
+    if (wasLoggedIn) {
+      router.navigate(['/login']);
+    }
     return next(req);
   }
 
@@ -22,7 +33,10 @@ export function authInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn) 
   return next(tokenizedReq).pipe(
     tap({
       error: (err: unknown) => {
-        if (err instanceof HttpErrorResponse && (err.status === 401 || err.status === 403)) {
+        if (
+          err instanceof HttpErrorResponse &&
+          (err.status === 0 || err.status === 401 || err.status === 403)
+        ) {
           authService.logout();
           router.navigate(['/login']);
         }

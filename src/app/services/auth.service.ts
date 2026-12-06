@@ -46,13 +46,35 @@ export class AuthService {
   }
 
   getAuthToken(): string | null {
-    return localStorage.getItem(TOKEN_KEY);
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (token && isTokenExpired(token)) {
+      this.logout();
+      return null;
+    }
+    return token;
+  }
+}
+
+function isTokenExpired(token: string): boolean {
+  try {
+    const payload = token.split('.')[1];
+    if (!payload) {
+      return false;
+    }
+    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const { exp } = JSON.parse(atob(base64)) as { exp?: number };
+    return typeof exp === 'number' && Date.now() >= exp * 1000;
+  } catch {
+    return false;
   }
 }
 
 function readStoredAuth(): Auth | null {
   const auth = localStorage.getItem(AUTH_KEY);
-  if (!auth || !localStorage.getItem(TOKEN_KEY)) {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (!auth || !token || isTokenExpired(token)) {
+    localStorage.removeItem(AUTH_KEY);
+    localStorage.removeItem(TOKEN_KEY);
     return null;
   }
   try {
