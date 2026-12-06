@@ -1,41 +1,41 @@
 export interface LoginRequest {
-  email: string
-  password: string
+  email: string;
+  password: string;
 }
 
 export interface LoginResponse {
-  token: string
-  expires_at: string
-  name: string
-  email: string
-  role: string
+  token: string;
+  expires_at: string;
+  name: string;
+  email: string;
+  role: string;
 }
 
 export interface CreateUserRequest {
-  email: string
-  password: string
-  name: string
+  email: string;
+  password: string;
+  name: string;
 }
 
 export interface CreateUserResponse {
-  email: string
-  name: string
+  email: string;
+  name: string;
 }
 
 export interface ShortUrl {
-  id: number
-  shortKey: string
-  originalUrl: string
-  isPrivate: boolean
-  clickCount: number
-  expiresAt: string
-  createdBy?: ShortUrlCreatedBy
-  createdAt: string
+  id: number;
+  shortKey: string;
+  originalUrl: string;
+  isPrivate: boolean;
+  clickCount: number;
+  expiresAt: string;
+  createdBy?: ShortUrlCreatedBy;
+  createdAt: string;
 }
 
 export interface ShortUrlCreatedBy {
-  id: number
-  name: string
+  id: number;
+  name: string;
 }
 
 export interface PagedResult<T> {

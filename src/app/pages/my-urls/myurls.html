@@ -5,8 +5,12 @@
     <p class="mt-1 text-sm text-zinc-600">Manage the short URLs you've created.</p>
   </div>
   @if (result.data.length > 0) {
-    <button type="button" class="btn-danger" [disabled]="!hasSelectedUrls()"
-      (click)="deleteSelectedUrls()">
+    <button
+      type="button"
+      class="btn-danger"
+      [disabled]="!hasSelectedUrls()"
+      (click)="deleteSelectedUrls()"
+    >
       <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete selected
     </button>
   }
@@ -20,8 +24,13 @@
         <thead>
           <tr>
             <th scope="col" class="w-10">
-              <input type="checkbox" class="checkbox" aria-label="Select all URLs"
-                [checked]="allSelected()" (change)="toggleSelectAll()">
+              <input
+                type="checkbox"
+                class="checkbox"
+                aria-label="Select all URLs"
+                [checked]="allSelected()"
+                (change)="toggleSelectAll()"
+              />
             </th>
             <th scope="col">Short URL</th>
             <th scope="col">Original URL</th>
@@ -34,15 +43,28 @@
             @let shortUrlString = getShortUrlString(shortUrl.shortKey);
             <tr [class.bg-brand-50]="isSelected(shortUrl.id)">
               <td>
-                <input type="checkbox" class="checkbox" [attr.aria-label]="'Select ' + shortUrlString"
-                  [checked]="isSelected(shortUrl.id)" (change)="toggleSelection(shortUrl.id)">
+                <input
+                  type="checkbox"
+                  class="checkbox"
+                  [attr.aria-label]="'Select ' + shortUrlString"
+                  [checked]="isSelected(shortUrl.id)"
+                  (change)="toggleSelection(shortUrl.id)"
+                />
               </td>
               <td class="whitespace-nowrap">
-                <a [href]="shortUrlString" target="_blank" rel="noopener" class="link">{{ shortUrlString }}</a>
+                <a [href]="shortUrlString" target="_blank" rel="noopener" class="link">{{
+                  shortUrlString
+                }}</a>
               </td>
               <td class="max-w-xs truncate">
-                <a [href]="shortUrl.originalUrl" target="_blank" rel="noopener noreferrer"
-                  class="text-zinc-600 hover:text-zinc-900" [title]="shortUrl.originalUrl">{{ shortUrl.originalUrl }}</a>
+                <a
+                  [href]="shortUrl.originalUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-600 hover:text-zinc-900"
+                  [title]="shortUrl.originalUrl"
+                  >{{ shortUrl.originalUrl }}</a
+                >
               </td>
               <td class="whitespace-nowrap">{{ shortUrl.createdAt | date }}</td>
               <td class="whitespace-nowrap">{{ (shortUrl.expiresAt | date) ?? 'Never' }}</td>

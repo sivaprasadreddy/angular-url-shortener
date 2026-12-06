@@ -1,61 +1,108 @@
-<a href="#main"
-  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow">
+<a
+  href="#main"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow"
+>
   Skip to content
 </a>
 <header class="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/75 backdrop-blur-lg">
-  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
-    aria-label="Main navigation">
+  <nav
+    class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+    aria-label="Main navigation"
+  >
     <a routerLink="/" class="flex items-center gap-2.5 font-semibold tracking-tight text-zinc-900">
-      <span class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white shadow-sm"
-        aria-hidden="true">
+      <span
+        class="grid size-8 place-items-center rounded-lg bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white shadow-sm"
+        aria-hidden="true"
+      >
         <i class="fa-solid fa-link text-sm"></i>
       </span>
       Shortly
     </a>
 
-    <button type="button" class="btn-ghost px-2.5 md:hidden" (click)="toggleMenu()"
-      [attr.aria-expanded]="menuOpen()" aria-controls="nav-menu" aria-label="Toggle navigation">
-      <i class="fa-solid text-lg" [class.fa-bars]="!menuOpen()" [class.fa-xmark]="menuOpen()"
-        aria-hidden="true"></i>
+    <button
+      type="button"
+      class="btn-ghost px-2.5 md:hidden"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="nav-menu"
+      aria-label="Toggle navigation"
+    >
+      <i
+        class="fa-solid text-lg"
+        [class.fa-bars]="!menuOpen()"
+        [class.fa-xmark]="menuOpen()"
+        aria-hidden="true"
+      ></i>
     </button>
 
-    <div id="nav-menu"
+    <div
+      id="nav-menu"
       class="absolute inset-x-0 top-16 border-b border-zinc-200 bg-white px-4 py-4 shadow-lg md:static md:flex md:flex-1 md:items-center md:justify-between md:border-0 md:bg-transparent md:p-0 md:pl-10 md:shadow-none"
-      [class.hidden]="!menuOpen()">
+      [class.hidden]="!menuOpen()"
+    >
       <ul class="flex flex-col gap-1 md:flex-row md:items-center">
         @if (isLoggedIn()) {
           <li>
-            <a routerLink="/my-urls" routerLinkActive="!bg-brand-50 !text-brand-700"
-              ariaCurrentWhenActive="page" class="btn-ghost w-full justify-start md:w-auto">My URLs</a>
+            <a
+              routerLink="/my-urls"
+              routerLinkActive="!bg-brand-50 !text-brand-700"
+              ariaCurrentWhenActive="page"
+              class="btn-ghost w-full justify-start md:w-auto"
+              >My URLs</a
+            >
           </li>
           @if (isAdmin()) {
             <li>
-              <a routerLink="/admin/dashboard" routerLinkActive="!bg-brand-50 !text-brand-700"
-                ariaCurrentWhenActive="page" class="btn-ghost w-full justify-start md:w-auto">Admin</a>
+              <a
+                routerLink="/admin/dashboard"
+                routerLinkActive="!bg-brand-50 !text-brand-700"
+                ariaCurrentWhenActive="page"
+                class="btn-ghost w-full justify-start md:w-auto"
+                >Admin</a
+              >
             </li>
           }
         }
       </ul>
-      <ul class="mt-2 flex flex-col gap-2 border-t border-zinc-100 pt-3 md:mt-0 md:flex-row md:items-center md:border-0 md:pt-0">
+      <ul
+        class="mt-2 flex flex-col gap-2 border-t border-zinc-100 pt-3 md:mt-0 md:flex-row md:items-center md:border-0 md:pt-0"
+      >
         @if (isLoggedIn()) {
           <li class="flex items-center gap-2 px-1 text-sm text-zinc-600">
-            <span class="grid size-8 place-items-center rounded-full bg-brand-100 font-semibold text-brand-700"
-              aria-hidden="true">{{ loginUserName().charAt(0).toUpperCase() }}</span>
+            <span
+              class="grid size-8 place-items-center rounded-full bg-brand-100 font-semibold text-brand-700"
+              aria-hidden="true"
+              >{{ loginUserName().charAt(0).toUpperCase() }}</span
+            >
             <span>{{ loginUserName() }}</span>
           </li>
           <li>
-            <button type="button" class="btn-ghost w-full justify-start md:w-auto" (click)="logout()">
+            <button
+              type="button"
+              class="btn-ghost w-full justify-start md:w-auto"
+              (click)="logout()"
+            >
               <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Log out
             </button>
           </li>
         } @else {
           <li>
-            <a routerLink="/login" routerLinkActive="!bg-brand-50 !text-brand-700"
-              ariaCurrentWhenActive="page" class="btn-ghost w-full justify-start md:w-auto">Log in</a>
+            <a
+              routerLink="/login"
+              routerLinkActive="!bg-brand-50 !text-brand-700"
+              ariaCurrentWhenActive="page"
+              class="btn-ghost w-full justify-start md:w-auto"
+              >Log in</a
+            >
           </li>
           <li>
-            <a routerLink="/register" ariaCurrentWhenActive="page" routerLinkActive
-              class="btn-primary w-full md:w-auto">Get started</a>
+            <a
+              routerLink="/register"
+              ariaCurrentWhenActive="page"
+              routerLinkActive
+              class="btn-primary w-full md:w-auto"
+              >Get started</a
+            >
           </li>
         }
       </ul>

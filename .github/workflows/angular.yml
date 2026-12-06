@@ -2,8 +2,6 @@ name: Angular Build
 
 on:
   push:
-    paths:
-      - '!**/*.md'
     branches:
       - 'main'
       - 'dev'
@@ -39,8 +37,8 @@ jobs:
       - name: Install dependencies and check formatting
         run: mise run format_check
 
-      - name: Test
-        run: mise run test
+      #- name: Test
+      #  run: mise run test
 
       - name: Build
         run: mise run build

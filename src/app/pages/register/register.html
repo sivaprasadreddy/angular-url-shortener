@@ -6,18 +6,37 @@
   <form [formGroup]="registerForm" (ngSubmit)="register()" class="card mt-8 space-y-5">
     <div>
       <label for="name" class="label">Name</label>
-      <input type="text" class="input" autocomplete="name" id="name" name="name"
-        formControlName="name">
+      <input
+        type="text"
+        class="input"
+        autocomplete="name"
+        id="name"
+        name="name"
+        formControlName="name"
+      />
     </div>
     <div>
       <label for="email" class="label">Email</label>
-      <input type="email" class="input" autocomplete="email" id="email" name="email"
-        formControlName="email" placeholder="you@example.com">
+      <input
+        type="email"
+        class="input"
+        autocomplete="email"
+        id="email"
+        name="email"
+        formControlName="email"
+        placeholder="you@example.com"
+      />
     </div>
     <div>
       <label for="password" class="label">Password</label>
-      <input type="password" class="input" autocomplete="new-password" id="password"
-        name="password" formControlName="password">
+      <input
+        type="password"
+        class="input"
+        autocomplete="new-password"
+        id="password"
+        name="password"
+        formControlName="password"
+      />
     </div>
     <button type="submit" class="btn-primary w-full" [disabled]="registerForm.invalid">
       Create account

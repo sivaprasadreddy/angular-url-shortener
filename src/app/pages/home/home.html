@@ -1,26 +1,42 @@
 <section class="mx-auto max-w-3xl text-center">
-  <span class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3 py-1 text-xs font-medium text-brand-700 shadow-xs">
+  <span
+    class="inline-flex items-center gap-2 rounded-full border border-brand-100 bg-white px-3 py-1 text-xs font-medium text-brand-700 shadow-xs"
+  >
     <i class="fa-solid fa-bolt" aria-hidden="true"></i> Fast, simple link shortening
   </span>
   <h1 class="mt-5 text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl">
     Make every link
-    <span class="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent">short &amp; sweet</span>
+    <span class="bg-gradient-to-r from-brand-600 to-fuchsia-600 bg-clip-text text-transparent"
+      >short &amp; sweet</span
+    >
   </h1>
   <p class="mt-4 text-base text-zinc-600 sm:text-lg">
     Paste a long URL and get a tidy short link you can share anywhere.
   </p>
 </section>
 
-<form [formGroup]="createShortUrlForm" (ngSubmit)="createShortUrl()"
-  class="card mx-auto mt-10 max-w-3xl" aria-labelledby="create-heading">
+<form
+  [formGroup]="createShortUrlForm"
+  (ngSubmit)="createShortUrl()"
+  class="card mx-auto mt-10 max-w-3xl"
+  aria-labelledby="create-heading"
+>
   <h2 id="create-heading" class="sr-only">Create a short URL</h2>
   <label for="originalUrl" class="label">Long URL</label>
   <div class="flex flex-col gap-3 sm:flex-row">
     <div class="relative flex-1">
-      <i class="fa-solid fa-globe pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-zinc-400"
-        aria-hidden="true"></i>
-      <input type="url" class="input pl-10" id="originalUrl" name="originalUrl"
-        formControlName="originalUrl" placeholder="https://example.com/a/very/long/url">
+      <i
+        class="fa-solid fa-globe pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-zinc-400"
+        aria-hidden="true"
+      ></i>
+      <input
+        type="url"
+        class="input pl-10"
+        id="originalUrl"
+        name="originalUrl"
+        formControlName="originalUrl"
+        placeholder="https://example.com/a/very/long/url"
+      />
     </div>
     <button type="submit" class="btn-primary sm:px-6" [disabled]="createShortUrlForm.invalid">
       <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Shorten
@@ -31,14 +47,28 @@
     <div class="mt-5 grid gap-5 border-t border-zinc-100 pt-5 sm:grid-cols-2">
       <div>
         <label for="expirationInDays" class="label">Expires after (days)</label>
-        <input type="number" class="input" id="expirationInDays" name="expirationInDays"
-          formControlName="expirationInDays" aria-describedby="expirationHelp" min="1" max="365"
-          placeholder="Never">
+        <input
+          type="number"
+          class="input"
+          id="expirationInDays"
+          name="expirationInDays"
+          formControlName="expirationInDays"
+          aria-describedby="expirationHelp"
+          min="1"
+          max="365"
+          placeholder="Never"
+        />
         <p id="expirationHelp" class="hint">Leave empty to keep the link forever.</p>
       </div>
       <div class="flex items-start gap-3 sm:pt-8">
-        <input type="checkbox" class="checkbox mt-0.5" id="isPrivate" name="isPrivate"
-          formControlName="isPrivate" aria-describedby="privateHelp">
+        <input
+          type="checkbox"
+          class="checkbox mt-0.5"
+          id="isPrivate"
+          name="isPrivate"
+          formControlName="isPrivate"
+          aria-describedby="privateHelp"
+        />
         <div>
           <label for="isPrivate" class="text-sm font-medium text-zinc-800">Private link</label>
           <p id="privateHelp" class="hint mt-0.5">Only you can open it.</p>
@@ -72,11 +102,19 @@
               @let shortUrlString = getShortUrlString(shortUrl.shortKey);
               <tr>
                 <td class="whitespace-nowrap">
-                  <a [href]="shortUrlString" target="_blank" rel="noopener" class="link">{{ shortUrlString }}</a>
+                  <a [href]="shortUrlString" target="_blank" rel="noopener" class="link">{{
+                    shortUrlString
+                  }}</a>
                 </td>
                 <td class="max-w-xs truncate">
-                  <a [href]="shortUrl.originalUrl" target="_blank" rel="noopener noreferrer"
-                    class="text-zinc-600 hover:text-zinc-900" [title]="shortUrl.originalUrl">{{ shortUrl.originalUrl }}</a>
+                  <a
+                    [href]="shortUrl.originalUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-zinc-600 hover:text-zinc-900"
+                    [title]="shortUrl.originalUrl"
+                    >{{ shortUrl.originalUrl }}</a
+                  >
                 </td>
                 <td>{{ shortUrl.createdBy?.name ?? 'Guest' }}</td>
                 <td class="whitespace-nowrap">{{ shortUrl.createdAt | date }}</td>

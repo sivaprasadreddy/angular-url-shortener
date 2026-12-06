@@ -1,24 +1,66 @@
 @let result = shortUrlPagedResult();
 @if (result.totalPages > 1) {
-  <nav aria-label="Pagination"
-    class="flex flex-col items-center justify-between gap-3 border-t border-zinc-200 px-4 py-3 sm:flex-row">
+  <nav
+    aria-label="Pagination"
+    class="flex flex-col items-center justify-between gap-3 border-t border-zinc-200 px-4 py-3 sm:flex-row"
+  >
     <p class="text-sm text-zinc-600">
-      Page <span class="font-semibold text-zinc-900">{{ result.pageNumber }}</span>
-      of <span class="font-semibold text-zinc-900">{{ result.totalPages }}</span>
-      · {{ result.totalElements }} total
+      Page <span class="font-semibold text-zinc-900">{{ result.pageNumber }}</span> of
+      <span class="font-semibold text-zinc-900">{{ result.totalPages }}</span> ·
+      {{ result.totalElements }} total
     </p>
     <ul class="flex items-center gap-1">
       <li>
-        <ng-container *ngTemplateOutlet="pageLink; context: { page: 1, enabled: result.hasPrevious, label: 'First page', icon: 'fa-angles-left' }" />
+        <ng-container
+          *ngTemplateOutlet="
+            pageLink;
+            context: {
+              page: 1,
+              enabled: result.hasPrevious,
+              label: 'First page',
+              icon: 'fa-angles-left',
+            }
+          "
+        />
       </li>
       <li>
-        <ng-container *ngTemplateOutlet="pageLink; context: { page: result.pageNumber - 1, enabled: result.hasPrevious, label: 'Previous page', icon: 'fa-angle-left' }" />
+        <ng-container
+          *ngTemplateOutlet="
+            pageLink;
+            context: {
+              page: result.pageNumber - 1,
+              enabled: result.hasPrevious,
+              label: 'Previous page',
+              icon: 'fa-angle-left',
+            }
+          "
+        />
       </li>
       <li>
-        <ng-container *ngTemplateOutlet="pageLink; context: { page: result.pageNumber + 1, enabled: result.hasNext, label: 'Next page', icon: 'fa-angle-right' }" />
+        <ng-container
+          *ngTemplateOutlet="
+            pageLink;
+            context: {
+              page: result.pageNumber + 1,
+              enabled: result.hasNext,
+              label: 'Next page',
+              icon: 'fa-angle-right',
+            }
+          "
+        />
       </li>
       <li>
-        <ng-container *ngTemplateOutlet="pageLink; context: { page: result.totalPages, enabled: result.hasNext, label: 'Last page', icon: 'fa-angles-right' }" />
+        <ng-container
+          *ngTemplateOutlet="
+            pageLink;
+            context: {
+              page: result.totalPages,
+              enabled: result.hasNext,
+              label: 'Last page',
+              icon: 'fa-angles-right',
+            }
+          "
+        />
       </li>
     </ul>
   </nav>
@@ -26,13 +68,21 @@
 
 <ng-template #pageLink let-page="page" let-enabled="enabled" let-label="label" let-icon="icon">
   @if (enabled) {
-    <a class="grid size-9 place-items-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition hover:border-brand-500 hover:text-brand-700"
-      [routerLink]="paginationUrl()" [queryParams]="{ page }" [attr.aria-label]="label">
+    <a
+      class="grid size-9 place-items-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition hover:border-brand-500 hover:text-brand-700"
+      [routerLink]="paginationUrl()"
+      [queryParams]="{ page }"
+      [attr.aria-label]="label"
+    >
       <i class="fa-solid {{ icon }} text-xs" aria-hidden="true"></i>
     </a>
   } @else {
-    <span class="grid size-9 place-items-center rounded-lg border border-zinc-100 text-zinc-400"
-      role="link" aria-disabled="true" [attr.aria-label]="label">
+    <span
+      class="grid size-9 place-items-center rounded-lg border border-zinc-100 text-zinc-400"
+      role="link"
+      aria-disabled="true"
+      [attr.aria-label]="label"
+    >
       <i class="fa-solid {{ icon }} text-xs" aria-hidden="true"></i>
     </span>
   }

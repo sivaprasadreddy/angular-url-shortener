@@ -36,7 +36,10 @@ export class Home {
   protected readonly createShortUrlForm = this.fb.group({
     originalUrl: ['', [Validators.required, Validators.pattern(URL_PATTERN)]],
     isPrivate: false,
-    expirationInDays: this.fb.control<number | null>(null, [Validators.min(1), Validators.max(365)]),
+    expirationInDays: this.fb.control<number | null>(null, [
+      Validators.min(1),
+      Validators.max(365),
+    ]),
   });
 
   protected getShortUrlString(shortKey: string): string {

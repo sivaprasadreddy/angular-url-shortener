@@ -6,13 +6,26 @@
   <form [formGroup]="loginForm" (ngSubmit)="login()" class="card mt-8 space-y-5">
     <div>
       <label for="email" class="label">Email</label>
-      <input type="email" class="input" autocomplete="email" id="email" name="email"
-        formControlName="email" placeholder="you@example.com">
+      <input
+        type="email"
+        class="input"
+        autocomplete="email"
+        id="email"
+        name="email"
+        formControlName="email"
+        placeholder="you@example.com"
+      />
     </div>
     <div>
       <label for="password" class="label">Password</label>
-      <input type="password" class="input" autocomplete="current-password" id="password"
-        name="password" formControlName="password">
+      <input
+        type="password"
+        class="input"
+        autocomplete="current-password"
+        id="password"
+        name="password"
+        formControlName="password"
+      />
     </div>
     <button type="submit" class="btn-primary w-full" [disabled]="loginForm.invalid">Log in</button>
     @if (error(); as message) {

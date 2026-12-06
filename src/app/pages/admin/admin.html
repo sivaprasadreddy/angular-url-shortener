@@ -24,11 +24,19 @@
             @let shortUrlString = getShortUrlString(shortUrl.shortKey);
             <tr>
               <td class="whitespace-nowrap">
-                <a [href]="shortUrlString" target="_blank" rel="noopener" class="link">{{ shortUrlString }}</a>
+                <a [href]="shortUrlString" target="_blank" rel="noopener" class="link">{{
+                  shortUrlString
+                }}</a>
               </td>
               <td class="max-w-xs truncate">
-                <a [href]="shortUrl.originalUrl" target="_blank" rel="noopener noreferrer"
-                  class="text-zinc-600 hover:text-zinc-900" [title]="shortUrl.originalUrl">{{ shortUrl.originalUrl }}</a>
+                <a
+                  [href]="shortUrl.originalUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-zinc-600 hover:text-zinc-900"
+                  [title]="shortUrl.originalUrl"
+                  >{{ shortUrl.originalUrl }}</a
+                >
               </td>
               <td>{{ shortUrl.createdBy?.name ?? 'Guest' }}</td>
               <td class="whitespace-nowrap">{{ shortUrl.createdAt | date }}</td>
