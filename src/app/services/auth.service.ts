@@ -1,16 +1,29 @@
-import { Injectable } from '@angular/core';
-import {CreateUserRequest, CreateUserResponse, LoginRequest, LoginResponse} from "./models";
-import {Observable} from "rxjs";
-import {HttpClient} from "@angular/common/http";
-import { environment } from "../../environments/environment"
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { CreateUserRequest, CreateUserResponse, LoginRequest, LoginResponse } from './models';
 
-@Injectable({
-  providedIn: 'root'
-})
+interface Auth {
+  token: string;
+  email: string;
+  name: string;
+  role: string;
+}
+
+const TOKEN_KEY = 'token';
+const AUTH_KEY = 'auth';
+
+@Injectable({ providedIn: 'root' })
 export class AuthService {
-  private apiBaseUrl = environment.apiBaseUrl;
+  private readonly http = inject(HttpClient);
+  private readonly apiBaseUrl = environment.apiBaseUrl;
 
-  constructor(private http: HttpClient) { }
+  private readonly auth = signal<Auth | null>(readStoredAuth());
+
+  readonly isLoggedIn = computed(() => this.auth() !== null);
+  readonly loginUserName = computed(() => this.auth()?.name ?? '');
+  readonly isAdmin = computed(() => this.auth()?.role === 'ROLE_ADMIN');
 
   login(credentials: LoginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiBaseUrl}/api/login`, credentials);
@@ -20,47 +33,31 @@ export class AuthService {
     return this.http.post<CreateUserResponse>(`${this.apiBaseUrl}/api/users`, request);
   }
 
-   setAuthUser(loginResponse: LoginResponse) {
-    //console.log("auth resp:", loginResponse)
-    localStorage.setItem("token", loginResponse.token)
-    localStorage.setItem("auth", JSON.stringify(loginResponse))
+  setAuthUser(loginResponse: LoginResponse): void {
+    localStorage.setItem(TOKEN_KEY, loginResponse.token);
+    localStorage.setItem(AUTH_KEY, JSON.stringify(loginResponse));
+    this.auth.set(readStoredAuth());
   }
 
-  isLoggedIn(): boolean {
-    return !!localStorage.getItem("token")
+  logout(): void {
+    localStorage.removeItem(AUTH_KEY);
+    localStorage.removeItem(TOKEN_KEY);
+    this.auth.set(null);
   }
 
-  loginUserName(): string {
-    let auth = localStorage.getItem("auth")
-    if(auth) {
-      let authJson = JSON.parse(auth) as Auth
-      return authJson.name
-    }
-    return ""
-  }
-
-  hasRole(role: string): boolean {
-    let auth = localStorage.getItem("auth")
-    if(auth) {
-      let authJson = JSON.parse(auth) as Auth
-      return authJson.role === role
-    }
-    return false
-  }
-
-  logout() {
-    localStorage.removeItem("auth")
-    localStorage.removeItem("token")
-  }
-
-  getAuthToken() : string | null {
-    return localStorage.getItem("token")
+  getAuthToken(): string | null {
+    return localStorage.getItem(TOKEN_KEY);
   }
 }
 
-interface Auth {
-  token: string
-  email: string
-  name: string
-  role: string
+function readStoredAuth(): Auth | null {
+  const auth = localStorage.getItem(AUTH_KEY);
+  if (!auth || !localStorage.getItem(TOKEN_KEY)) {
+    return null;
+  }
+  try {
+    return JSON.parse(auth) as Auth;
+  } catch {
+    return null;
+  }
 }

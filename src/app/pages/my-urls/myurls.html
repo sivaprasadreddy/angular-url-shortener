@@ -1,0 +1,52 @@
+<div class="container">
+  <h1 class="h2 mt-5">My Shortened URLs</h1>
+  @let result = shortUrlsPage();
+  @if (result.data.length === 0) {
+    <div class="alert alert-info">
+      No URLs have been created yet.
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <div class="mb-3">
+        <button type="button" class="btn btn-danger" [disabled]="!hasSelectedUrls()"
+          (click)="deleteSelectedUrls()">
+          Delete Selected
+        </button>
+      </div>
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th scope="col">
+              <input type="checkbox" aria-label="Select all URLs"
+                [checked]="allSelected()" (change)="toggleSelectAll()">
+            </th>
+            <th scope="col">Short URL</th>
+            <th scope="col">Original URL</th>
+            <th scope="col">Created</th>
+            <th scope="col">Expires</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (shortUrl of result.data; track shortUrl.id) {
+            @let shortUrlString = getShortUrlString(shortUrl.shortKey);
+            <tr>
+              <td>
+                <input type="checkbox" [attr.aria-label]="'Select ' + shortUrlString"
+                  [checked]="isSelected(shortUrl.id)" (change)="toggleSelection(shortUrl.id)">
+              </td>
+              <td>
+                <a [href]="shortUrlString" target="_blank" rel="noopener">{{ shortUrlString }}</a>
+              </td>
+              <td>
+                <a [href]="shortUrl.originalUrl" target="_blank" rel="noopener noreferrer">{{ shortUrl.originalUrl }}</a>
+              </td>
+              <td>{{ shortUrl.createdAt | date }}</td>
+              <td>{{ (shortUrl.expiresAt | date) ?? 'Never' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <app-pagination [shortUrlPagedResult]="result" paginationUrl="/my-urls" />
+    </div>
+  }
+</div>

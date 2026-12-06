@@ -52,3 +52,17 @@ export interface CreateShortUrlRequest {
   isPrivate?: boolean;
   expirationInDays?: number;
 }
+
+export const EMPTY_PAGE: PagedResult<ShortUrl> = {
+  data: [],
+  pageNumber: 0,
+  totalElements: 0,
+  totalPages: 0,
+  hasNext: false,
+  hasPrevious: false,
+};
+
+export function toPageNumber(page: string | undefined): number {
+  const parsed = Number.parseInt(page ?? '1', 10);
+  return Number.isNaN(parsed) || parsed < 1 ? 1 : parsed;
+}

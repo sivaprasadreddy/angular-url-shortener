@@ -1,0 +1,40 @@
+<div class="container">
+  <h1 class="h2 mt-5">All Shortened URLs</h1>
+  @let result = shortUrlsPage();
+  @if (result.data.length === 0) {
+    <div class="alert alert-info">
+      No URLs have been created yet.
+    </div>
+  } @else {
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th scope="col">Short URL</th>
+            <th scope="col">Original URL</th>
+            <th scope="col">Created By</th>
+            <th scope="col">Created</th>
+            <th scope="col">Expires</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (shortUrl of result.data; track shortUrl.id) {
+            @let shortUrlString = getShortUrlString(shortUrl.shortKey);
+            <tr>
+              <td>
+                <a [href]="shortUrlString" target="_blank" rel="noopener">{{ shortUrlString }}</a>
+              </td>
+              <td>
+                <a [href]="shortUrl.originalUrl" target="_blank" rel="noopener noreferrer">{{ shortUrl.originalUrl }}</a>
+              </td>
+              <td>{{ shortUrl.createdBy?.name ?? 'Guest' }}</td>
+              <td>{{ shortUrl.createdAt | date }}</td>
+              <td>{{ (shortUrl.expiresAt | date) ?? 'Never' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <app-pagination [shortUrlPagedResult]="result" paginationUrl="/admin/dashboard" />
+    </div>
+  }
+</div>

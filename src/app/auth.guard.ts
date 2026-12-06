@@ -1,15 +1,9 @@
-import {CanActivateFn, Router} from '@angular/router';
-import {inject} from "@angular/core";
-import {AuthService} from "./services/auth.service";
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { AuthService } from './services/auth.service';
 
-export const authGuard: CanActivateFn = (route, state) => {
-  //console.log('route:', route);
-  //console.log('state:', state);
+export const authGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
-  const router: Router = inject(Router);
-  if (!authService.isLoggedIn()) {
-    router.navigate(['/login']);
-    return false;
-  }
-  return true;
+  const router = inject(Router);
+  return authService.isLoggedIn() || router.createUrlTree(['/login']);
 };

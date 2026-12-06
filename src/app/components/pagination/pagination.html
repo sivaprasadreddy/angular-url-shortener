@@ -1,0 +1,40 @@
+@let result = shortUrlPagedResult();
+@if (result.totalPages > 1) {
+  <nav aria-label="Pagination">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="!result.hasPrevious">
+        <a class="page-link" [routerLink]="paginationUrl()" [queryParams]="{ page: 1 }"
+          [attr.aria-disabled]="!result.hasPrevious" [attr.tabindex]="result.hasPrevious ? null : -1">
+          First
+        </a>
+      </li>
+      <li class="page-item" [class.disabled]="!result.hasPrevious">
+        <a class="page-link" [routerLink]="paginationUrl()"
+          [queryParams]="{ page: result.pageNumber - 1 }"
+          [attr.aria-disabled]="!result.hasPrevious" [attr.tabindex]="result.hasPrevious ? null : -1">
+          Previous
+        </a>
+      </li>
+      <li class="page-item disabled">
+        <span class="page-link" aria-current="page">
+          Page {{ result.pageNumber }} of {{ result.totalPages }}
+          (Total: {{ result.totalElements }})
+        </span>
+      </li>
+      <li class="page-item" [class.disabled]="!result.hasNext">
+        <a class="page-link" [routerLink]="paginationUrl()"
+          [queryParams]="{ page: result.pageNumber + 1 }"
+          [attr.aria-disabled]="!result.hasNext" [attr.tabindex]="result.hasNext ? null : -1">
+          Next
+        </a>
+      </li>
+      <li class="page-item" [class.disabled]="!result.hasNext">
+        <a class="page-link" [routerLink]="paginationUrl()"
+          [queryParams]="{ page: result.totalPages }"
+          [attr.aria-disabled]="!result.hasNext" [attr.tabindex]="result.hasNext ? null : -1">
+          Last
+        </a>
+      </li>
+    </ul>
+  </nav>
+}

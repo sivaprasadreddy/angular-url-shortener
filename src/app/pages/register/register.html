@@ -1,0 +1,39 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">
+        <h1 class="h5 card-title mb-0">Registration</h1>
+      </div>
+      <div class="card-body">
+        <form [formGroup]="registerForm" (ngSubmit)="register()">
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" autocomplete="email"
+              id="email" name="email"
+              formControlName="email">
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" class="form-control" autocomplete="new-password"
+              id="password" name="password"
+              formControlName="password">
+          </div>
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" autocomplete="name"
+              id="name" name="name"
+              formControlName="name">
+          </div>
+          <button type="submit" class="btn btn-primary"
+            [disabled]="registerForm.invalid">Register</button>
+        </form>
+        @if (error(); as message) {
+          <div class="alert alert-danger mt-3" role="alert">{{ message }}</div>
+        }
+        <div class="mt-3">
+          <p>Already have an account? <a routerLink="/login">Login</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

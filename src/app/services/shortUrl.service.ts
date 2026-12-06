@@ -1,34 +1,28 @@
-import { Injectable } from '@angular/core';
-import {HttpClient} from "@angular/common/http";
-import { environment } from "../../environments/environment"
-import {CreateShortUrlRequest, PagedResult, ShortUrl} from './models';
-import {Observable} from 'rxjs';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { CreateShortUrlRequest, PagedResult, ShortUrl } from './models';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class ShortUrlService {
-  private apiBaseUrl = environment.apiBaseUrl;
+  private readonly http = inject(HttpClient);
+  private readonly apiBaseUrl = environment.apiBaseUrl;
 
-  constructor(private http: HttpClient) { }
-
-  getShortUrlString(shortKey: string) {
+  getShortUrlString(shortKey: string): string {
     return `${this.apiBaseUrl}/s/${shortKey}`;
   }
 
-  getPublicShortUrls(pageNo: number) {
-      let url = `${this.apiBaseUrl}/api/short-urls?page=${pageNo}`;
-      return this.http.get<PagedResult<ShortUrl>>(`${url}`);
+  getPublicShortUrls(pageNo: number): Observable<PagedResult<ShortUrl>> {
+    return this.getPage('/api/short-urls', pageNo);
   }
 
-  getMyShortUrls(pageNo: number) {
-    let url = `${this.apiBaseUrl}/api/my-urls?page=${pageNo}`;
-    return this.http.get<PagedResult<ShortUrl>>(`${url}`);
+  getMyShortUrls(pageNo: number): Observable<PagedResult<ShortUrl>> {
+    return this.getPage('/api/my-urls', pageNo);
   }
 
-  getAllShortUrls(pageNo: number) {
-    let url = `${this.apiBaseUrl}/api/admin/short-urls?page=${pageNo}`;
-    return this.http.get<PagedResult<ShortUrl>>(`${url}`);
+  getAllShortUrls(pageNo: number): Observable<PagedResult<ShortUrl>> {
+    return this.getPage('/api/admin/short-urls', pageNo);
   }
 
   createShortUrl(request: CreateShortUrlRequest): Observable<ShortUrl> {
@@ -37,5 +31,11 @@ export class ShortUrlService {
 
   deleteShortUrls(ids: number[]): Observable<void> {
     return this.http.delete<void>(`${this.apiBaseUrl}/api/short-urls`, { body: { ids } });
+  }
+
+  private getPage(path: string, pageNo: number): Observable<PagedResult<ShortUrl>> {
+    return this.http.get<PagedResult<ShortUrl>>(`${this.apiBaseUrl}${path}`, {
+      params: { page: pageNo },
+    });
   }
 }
